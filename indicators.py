@@ -3,10 +3,6 @@ import pandas as pd
 
 
 def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9):
-    """
-    Returns:
-        (macd_line, signal_line, histogram)
-    """
     ema_fast = close.ewm(span=fast, adjust=False).mean()
     ema_slow = close.ewm(span=slow, adjust=False).mean()
     macd_line = ema_fast - ema_slow
@@ -16,10 +12,6 @@ def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9):
 
 
 def adx(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 14):
-    """
-    Returns:
-        (plus_di, minus_di, adx_line)
-    """
     up_move = high.diff()
     down_move = -low.diff()
 
@@ -61,10 +53,6 @@ def rsi(close: pd.Series, period: int = 14) -> pd.Series:
 
 
 def bollinger_bands(close: pd.Series, period: int = 20, num_std: float = 2.0):
-    """
-    Returns:
-        (middle_band, upper_band, lower_band)
-    """
     middle = close.rolling(window=period).mean()
     std = close.rolling(window=period).std()
     upper = middle + num_std * std
@@ -84,12 +72,43 @@ def chaikin_money_flow(high: pd.Series, low: pd.Series, close: pd.Series, volume
 
 
 def stochastic_oscillator(high: pd.Series, low: pd.Series, close: pd.Series, k_period: int = 14, d_period: int = 3):
-    """
-    Returns:
-        (percent_k, percent_d)
-    """
     lowest_low = low.rolling(window=k_period).min()
     highest_high = high.rolling(window=k_period).max()
     percent_k = 100 * (close - lowest_low) / (highest_high - lowest_low)
     percent_d = percent_k.rolling(window=d_period).mean()
     return percent_k, percent_d
+
+
+def sma(close: pd.Series, period: int) -> pd.Series:
+    return close.rolling(window=period).mean()
+
+
+def atr(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 14) -> pd.Series:
+    true_range = pd.concat(
+        [
+            high - low,
+            (high - close.shift()).abs(),
+            (low - close.shift()).abs(),
+        ],
+        axis=1,
+    ).max(axis=1)
+    return true_range.ewm(alpha=1 / period, adjust=False).mean()
+
+
+def williams_r(high: pd.Series, low: pd.Series, close: pd.Series, period: int = 14) -> pd.Series:
+    highest_high = high.rolling(window=period).max()
+    lowest_low = low.rolling(window=period).min()
+    return -100 * (highest_high - close) / (highest_high - lowest_low)
+
+
+def obv(close: pd.Series, volume: pd.Series) -> pd.Series:
+    direction = np.sign(close.diff()).fillna(0)
+    return (direction * volume).cumsum()
+
+
+def log_returns(close: pd.Series) -> pd.Series:
+    return np.log(close / close.shift())
+
+
+def rolling_mean_std(series: pd.Series, period: int):
+    return series.rolling(window=period).mean(), series.rolling(window=period).std()

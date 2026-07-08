@@ -48,18 +48,14 @@ def drawdown_series(portfolio_value: pd.Series) -> pd.Series:
 
 
 def win_rate(trades: pd.DataFrame) -> float:
-    if trades.empty:
+    if trades.empty or "pnl" not in trades.columns:
         return 0.0
 
-    buys = trades[trades["action"] == "BUY"]["value"].reset_index(drop=True)
-    sells = trades[trades["action"] == "SELL"]["value"].reset_index(drop=True)
-
-    n_complete = min(len(buys), len(sells))
-    if n_complete == 0:
+    completed = trades["pnl"].dropna()
+    if len(completed) == 0:
         return 0.0
 
-    profits = sells.iloc[:n_complete].values - buys.iloc[:n_complete].values
-    return (profits > 0).sum() / n_complete
+    return (completed > 0).sum() / len(completed)
 
 
 def compute_all(results: dict, risk_free_rate: float = 0.0) -> dict:
