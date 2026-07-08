@@ -1,0 +1,36 @@
+2026-07-07 22:33:12,480  INFO  === Paper trading run for LDOS ===
+2026-07-07 22:33:12,559  INFO  Fetched 82 bars. Latest bar date: 2026-07-07 04:00:00+00:00
+2026-07-07 22:33:12,570  INFO  Latest feature row:
+                               macd  macd_signal  macd_hist       adx     rsi_14    stoch_k    stoch_d    bb_upper  bb_middle   bb_lower         obv  log_return  roll_mean_10  roll_std_10  roll_mean_20  roll_std_20
+timestamp                                                                                                                                                                                                             
+2026-07-07 04:00:00+00:00 -5.619627    -6.705777    1.08615  44.59037  40.302101  56.224667  45.974932  126.548766    110.293  94.037234 -38392152.0   -0.001381        104.48     3.406797       110.293     8.127883
+2026-07-07 22:33:12,583  INFO  PCA components (PC1..PC4): [-1.9779, -2.1453, 3.3214, -1.487]
+2026-07-07 22:33:12,584  INFO  Predicted P(next-day return > 0) = 0.3263  ->  signal = FLAT
+2026-07-07 22:33:12,689  INFO  Current paper account position: 0 share(s) of LDOS
+2026-07-07 22:33:12,689  INFO  No order submitted -- current position already matches today's signal.
+2026-07-07 22:33:12,689  INFO  === Run complete ===
+
+2026-07-07 23:36:32,562  INFO  === Paper trading run for AAPL ===
+2026-07-07 23:36:32,627  INFO  Fetched 82 bars. Latest bar date: 2026-07-07 04:00:00+00:00
+2026-07-07 23:36:32,636  INFO  Latest feature row:
+                               macd  macd_signal  macd_hist       adx     rsi_14    stoch_k    stoch_d    bb_upper  bb_middle    bb_lower          obv  log_return  roll_mean_10  roll_std_10  roll_mean_20  roll_std_20
+timestamp                                                                                                                                                                                                               
+2026-07-07 04:00:00+00:00  1.942229    -0.068502    2.01073  24.40454  60.683184  88.449557  94.142547  313.385262     295.04  276.694738  504906256.0   -0.006417       294.374    12.784879        295.04     9.172631
+2026-07-07 23:36:32,647  INFO  PCA components (PC1..PC4): [5.1933, 0.0676, -3.1442, 1.0941]
+2026-07-07 23:36:32,648  INFO  Predicted P(next-day return > 0) = 0.2721  ->  signal = FLAT
+2026-07-07 23:36:32,721  INFO  Current paper account position: 0 share(s) of AAPL
+2026-07-07 23:36:32,722  INFO  No order submitted -- current position already matches today's signal.
+2026-07-07 23:36:32,722  INFO  === Run complete ===
+
+2026-07-07 23:40:55,722  INFO  === Paper trading run for AAPL ===
+2026-07-07 23:40:55,794  INFO  Fetched 82 bars. Latest bar date: 2026-07-07 04:00:00+00:00
+2026-07-07 23:40:55,804  INFO  Latest feature row:
+                               macd  macd_signal  macd_hist       adx     rsi_14    stoch_k    stoch_d    bb_upper  bb_middle    bb_lower          obv  log_return  roll_mean_10  roll_std_10  roll_mean_20  roll_std_20
+timestamp                                                                                                                                                                                                               
+2026-07-07 04:00:00+00:00  1.942229    -0.068502    2.01073  24.40454  60.683184  88.449557  94.142547  313.385262     295.04  276.694738  504906256.0   -0.006417       294.374    12.784879        295.04     9.172631
+2026-07-07 23:40:55,816  INFO  PCA components (PC1..PC4): [5.1933, 0.0676, -3.1442, 1.0941]
+2026-07-07 23:40:55,817  INFO  Predicted P(next-day return > 0) = 0.2721  ->  signal = FLAT
+2026-07-07 23:40:55,870  INFO  Current paper account position: 0 share(s) of AAPL
+2026-07-07 23:40:55,871  INFO  No order submitted -- current position already matches today's signal.
+2026-07-07 23:40:55,871  INFO  === Run complete ===
+
