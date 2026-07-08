@@ -27,3 +27,27 @@ of each, and prints the required charts.
 
 To use, run python -m pip install -r requirements.txt and then
 simply run backtest_demo.py.
+
+
+
+Homework 3:
+
+Added some indicators to indicators so satisfy requirements and
+P&L tracking to backtester.py.
+
+features.py takes OHLCV data for a ticker and creates a dataframe
+with indicators, log returns, and rolling statistics.
+pca_transform.py takes the feature matrix and determines which
+features cumulatively explain >80% of the variance.
+model.py creates the actual model.
+ml_backtest_demo.py runs the backtest on the ML model.
+train_and_save_model.py trains and saves the model for use in
+Alpaca paper trading.
+paper_trading_demo.py runs the paper trading functionality.
+
+To use, run python -m pip install -r requirements.txt, and then
+run train_and_save_model.py, ml_backtest_demo.py, and
+paper_trading_demo.py, all with the same chosen ticker.
+
+The demo video is also included in the repository under
+Homework 3 Demo Video.mkv.

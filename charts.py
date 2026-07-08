@@ -5,7 +5,6 @@ from metrics import drawdown_series
 
 
 def _add_trade_markers(fig, trades, row=1, col=1):
-    """Shared helper: plot green/red triangles at each BUY/SELL execution point."""
     if trades.empty:
         return
     buys = trades[trades["action"] == "BUY"]
@@ -27,11 +26,6 @@ def _add_trade_markers(fig, trades, row=1, col=1):
 
 
 def plot_price_with_signals(df, trades, macd_line, signal_line, adx_line, symbol, adx_threshold=25.0):
-    """
-    Three-panel chart for Strategy 1: price + buy/sell markers, MACD + signal
-    line, ADX + threshold line. `trades` is the trades DataFrame from a
-    backtester.run_backtest() result.
-    """
     fig = make_subplots(
         rows=3,
         cols=1,
@@ -60,10 +54,6 @@ def plot_price_with_bollinger_rsi(
     df, trades, rsi_line, upper_band, middle_band, lower_band, symbol,
     rsi_oversold=30.0, rsi_overbought=70.0,
 ):
-    """
-    Two-panel chart for Strategy 2: price + Bollinger Bands + buy/sell
-    markers, RSI + oversold/overbought threshold lines.
-    """
     fig = make_subplots(
         rows=2,
         cols=1,
@@ -102,10 +92,6 @@ def plot_price_with_custom_indicators(
     df, trades, ema_fast_line, ema_slow_line, cmf, percent_k, symbol,
     cmf_buy=0.05, cmf_sell=-0.05, stoch_oversold=20.0, stoch_overbought=80.0,
 ):
-    """
-    Four-panel chart for Strategy 3: price + EMA fast/slow + buy/sell
-    markers, CMF + threshold lines, Stochastic %K + threshold lines.
-    """
     fig = make_subplots(
         rows=3,
         cols=1,
@@ -138,8 +124,31 @@ def plot_price_with_custom_indicators(
     return fig
 
 
+def plot_price_with_ml_signal(df, trades, prob_up, symbol, threshold=0.6):
+    fig = make_subplots(
+        rows=2,
+        cols=1,
+        shared_xaxes=True,
+        row_heights=[0.65, 0.35],
+        vertical_spacing=0.05,
+        subplot_titles=(f"{symbol} Price & Signals", "Model Predicted P(next-day return > 0)"),
+    )
+
+    fig.add_trace(
+        go.Scatter(x=df.index, y=df["close"], name="Close", line=dict(color="#1f77b4")), row=1, col=1
+    )
+    _add_trade_markers(fig, trades, row=1, col=1)
+
+    fig.add_trace(
+        go.Scatter(x=prob_up.index, y=prob_up, name="P(up)", line=dict(color="teal")), row=2, col=1
+    )
+    fig.add_hline(y=threshold, line_dash="dash", line_color="gray", row=2, col=1)
+
+    fig.update_layout(height=800, title=f"{symbol} - ML Signal (Gradient Boosting)")
+    return fig
+
+
 def plot_equity_curve(results: dict):
-    """Compare portfolio value over time across any number of named strategies."""
     fig = go.Figure()
     for name, res in results.items():
         fig.add_trace(go.Scatter(x=res["portfolio_value"].index, y=res["portfolio_value"], name=name))
@@ -153,7 +162,6 @@ def plot_equity_curve(results: dict):
 
 
 def plot_drawdowns(results: dict):
-    """Compare drawdown over time across any number of named strategies."""
     fig = go.Figure()
     for name, res in results.items():
         dd = drawdown_series(res["portfolio_value"])
